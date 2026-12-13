@@ -4,5 +4,11 @@
         "author": "Chinua Achebe",
         "isbn": "9780385474542",
         "available": true
+    },
+    {
+        "title": "A quiet day",
+        "author": "Flavia Jonnes",
+        "isbn": "0034678",
+        "available": true
     }
 ]
