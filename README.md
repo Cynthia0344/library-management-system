@@ -47,7 +47,12 @@ Choose:
 ```
 
 ## What I learned
+## Running the tests
 
+```
+pip install pytest
+python -m pytest
+```
 - Designing classes that work together (Book, Member, Library)
 - Using dictionaries and lists to store data
 - Saving and loading data with JSON
