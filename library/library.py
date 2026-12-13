@@ -22,3 +22,16 @@ class Library:
             if text.lower() in book.title.lower():
                 results.append(book)
         return results
+    
+    def borrow_book(self, member_id, isbn):
+        member = self.members.get(member_id)
+        book = self.find_book(isbn)
+        if member is None or book is None:
+            return False
+        return member.borrow_book(book)
+    def return_book(self, member_id, isbn):
+        member = self.members.get(member_id)
+        book = self.find_book(isbn)
+        if member is None or book is None:
+            return False
+        return member.return_book(book)
