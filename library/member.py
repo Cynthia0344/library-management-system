@@ -11,7 +11,11 @@ class Member:
             self.borrowed_books.append(book)
             return True
         return False
+    
+    def return_book(self, book):
+        if book in self.borrowed_books:
+            self.borrowed_books.remove(book)
+            book.return_book()
+            return True
+        return False
         
-member1 = Member("Cynthia", 1)
-print(member1.name)
-print(member1.borrowed_books)
