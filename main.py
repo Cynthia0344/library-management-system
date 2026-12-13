@@ -1,5 +1,6 @@
 import os
 from library.book import Book
+from library.member import Member
 from library.library import Library
 
 lib = Library()
@@ -9,7 +10,11 @@ if os.path.exists("books.json"):
 while True:
     print("\n1. Add book")
     print("2. List books")
-    print("3. Quit")
+    print("3. Register member")
+    print("4. Borrow book")
+    print("5. Return book")
+    print("6. Search by title")
+    print("7. Quit")
     choice = input("Choose: ")
 
     if choice == "1":
@@ -22,6 +27,29 @@ while True:
         for book in lib.books.values():
             print(book.title, "by", book.author)
     elif choice == "3":
+        name = input("Name: ")
+        member_id = int(input("Member ID: "))
+        lib.add_member(Member(name, member_id))
+        print("Member registered.")
+    elif choice == "4":
+        member_id = int(input("Member ID: "))
+        isbn = input("ISBN: ")
+        if lib.borrow_book(member_id, isbn):
+            print("Book borrowed.")
+        else:
+            print("Could not borrow.")
+    elif choice == "5":
+        member_id = int(input("Member ID: "))
+        isbn = input("ISBN: ")
+        if lib.return_book(member_id, isbn):
+            print("Book returned.")
+        else:
+            print("Could not return.")
+    elif choice == "6":
+        text = input("Search for: ")
+        for book in lib.search_by_title(text):
+            print(book.title, "by", book.author)
+    elif choice == "7":
         lib.save_books("books.json")
         print("Saved. Goodbye!")
         break
