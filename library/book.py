@@ -14,3 +14,11 @@ class Book:
     def return_book(self):
         self.available = True
         
+    def to_dict(self):
+        return{
+            "title": self.title,
+            "author": self.author,
+            "isbn": self.isbn,
+            "available": self.available
+        }
+        

@@ -1,3 +1,4 @@
+import json
 from library.book import Book
 from library.member import Member
 
@@ -35,3 +36,17 @@ class Library:
         if member is None or book is None:
             return False
         return member.return_book(book)
+    def save_books(self, filename):
+        data = []
+        for book in self.books.values():
+            data.append(book.to_dict())
+        with open(filename, "w") as f:
+            json.dump(data, f, indent=4)
+
+    def load_books(self, filename):
+        with open(filename, "r") as f:
+            data = json.load(f)
+        for item in data:
+            book = Book(item["title"], item["author"], item["isbn"])
+            book.available = item["available"]
+            self.add_book(book)
