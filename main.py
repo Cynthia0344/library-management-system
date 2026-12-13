@@ -6,6 +6,8 @@ from library.library import Library
 lib = Library()
 if os.path.exists("books.json"):
     lib.load_books("books.json")
+if os.path.exists("members.json"):
+     lib.load_members("members.json")
 
 while True:
     print("\n1. Add book")
@@ -50,8 +52,19 @@ while True:
         for book in lib.search_by_title(text):
             print(book.title, "by", book.author)
     elif choice == "7":
+        lib.save_members("members.json")
         lib.save_books("books.json")
         print("Saved. Goodbye!")
         break
     else:
         print("Invalid choice.")
+        
+def to_dict(self):
+        isbns = []
+        for book in self.borrowed_books:
+            isbns.append(book.isbn)
+        return {
+            "name": self.name,
+            "member_id": self.member_id,
+            "borrowed": isbns,
+        }

@@ -50,3 +50,21 @@ class Library:
             book = Book(item["title"], item["author"], item["isbn"])
             book.available = item["available"]
             self.add_book(book)
+            
+    def save_members(self, filename):
+        data = []
+        for member in self.members.values():
+            data.append(member.to_dict())
+        with open(filename, "w") as f:
+            json.dump(data, f, indent=4)
+
+    def load_members(self, filename):
+        with open(filename, "r") as f:
+            data = json.load(f)
+        for item in data:
+            member = Member(item["name"], item["member_id"])
+            for isbn in item["borrowed"]:
+                book = self.find_book(isbn)
+                if book is not None:
+                    member.borrowed_books.append(book)
+            self.add_member(member)
