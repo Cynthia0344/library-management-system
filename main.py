@@ -37,14 +37,21 @@ while True:
         member_id = int(input("Member ID: "))
         isbn = input("ISBN: ")
         if lib.borrow_book(member_id, isbn):
-            print("Book borrowed.")
+            book = lib.find_book(isbn)
+            print("Book borrowed. Due date:", book.due_date)
         else:
             print("Could not borrow.")
     elif choice == "5":
         member_id = int(input("Member ID: "))
         isbn = input("ISBN: ")
+        fine = 0
+        book = lib.find_book(isbn)
+        if book is not None:
+            fine = book.calculate_fine()
         if lib.return_book(member_id, isbn):
             print("Book returned.")
+            if fine > 0:
+                print("Late fine:", fine)
         else:
             print("Could not return.")
     elif choice == "6":
